@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
+header, footer { background: #1e293b; color: #fff; text-align: center; padding: 1rem; }
+.menu-principal ul { list-style: none; display: flex; justify-content: center; gap: 1rem; background: #334155; margin: 0; padding: 0.75rem; }
+.menu-principal a { color: #fff; text-decoration: none; font-weight: bold; }
+.contenedor-principal { max-width: 900px; margin: 2rem auto; padding: 1.5rem; background: #fff; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }

@@ -1,0 +1,34 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+namespace App.Models {
+    class Enlaces {
+        + {static} obtenerRutaModulo(enlace: string): string
+    }
+    class Conexion {
+        - host: string
+        - port: string
+        - dbName: string
+        - user: string
+        - password: string
+        - charset: string
+        + conectar(): ?PDO
+    }
+}
+
+namespace App.Controllers {
+    class FormularioController {
+        + cargarPlantilla(): void
+        + traerPaginaController(): void
+    }
+    class PerfilController {
+        - perfilModel: PerfilModel
+        + mostrarPerfil(): array
+        + actualizarPerfil(datos: array): bool
+    }
+}
+
+FormularioController ..> Enlaces : usa para enrutar
+FormularioController ..> PerfilController : delega modulo perfil
+PerfilController --> Conexion : utiliza
+@enduml

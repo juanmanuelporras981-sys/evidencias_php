@@ -1,0 +1,64 @@
+@startuml diagrama_clases_refactorizado
+title Diagrama de Clases - Proyecto MVC Refactorizado (Guía 15)
+
+package "Controllers" {
+    class RouterController {
+        +dispatch(): void
+    }
+    class FormularioController {
+        +cargarPlantilla(): void
+        +traerPaginaController(): void
+    }
+    class UsuarioController {
+        +registrarUsuario(): void
+        +listarUsuarios(): array
+        +obtenerUsuarioPorId(int $id): array|false
+        +actualizarUsuario(): void
+        +eliminarUsuario(int $id): bool
+    }
+    class AuthController {
+        -usuarioModel: UsuarioModel
+        +login(): void
+        +logout(): void
+    }
+}
+
+package "Helpers" {
+    class helpers {
+        +e(?string $value): string
+    }
+}
+
+package "Models" {
+    class Enlaces {
+        +obtenerRutaModulo(string $enlace): string
+    }
+    class UsuarioModel {
+        +registrarUsuarioModel(string $tabla, array $datos): bool
+        +obtenerPorEmail(string $email): array|false
+        +obtenerTodosUsuarios(): array
+        +obtenerUsuarioPorId(int $id): array|false
+        +actualizarUsuario(int $id, array $datos): bool
+        +eliminarUsuario(int $id): bool
+    }
+    class Conexion {
+        +conectar(): ?PDO
+    }
+}
+
+package "Middleware" {
+    class SessionGuard {
+        +iniciarSesion(): void
+        +proteger(): void
+    }
+}
+
+RouterController --> FormularioController
+RouterController --> UsuarioController
+RouterController --> AuthController
+FormularioController --> Enlaces
+UsuarioController --> UsuarioModel
+AuthController --> UsuarioModel
+AuthController --> SessionGuard
+UsuarioModel --|> Conexion
+@enduml

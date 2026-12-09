@@ -1,0 +1,37 @@
+@startuml diagrama_clases_relacional_1n
+title Diagrama de Clases y Asociación UML - Categorías (1) : Productos (N)
+
+package "Controllers" {
+    class ProductoController {
+        -categoriaModel: CategoriaModel
+        +mostrarFormularioCrear(): array
+        +registrarProductoController(): void
+        +listarProductosConCategoriasController(): array
+    }
+    class CategoriaController {
+        +registrarCategoriaController(): void
+        +listarCategoriasActController(): array
+    }
+}
+
+package "Models" {
+    class CategoriaModel {
+        +registrarCategoriaModel(string $tabla, array $datos): string
+        +obtenerCategoriasModel(): array
+    }
+    class ProductoModel {
+        +registrarProductoModel(string $tabla, array $datos): bool
+        +listarProductosConCategoriasModel(): array
+    }
+    class Conexion {
+        +conectar(): ?PDO
+    }
+}
+
+ProductoController ..> CategoriaModel : usa para select
+ProductoController ..> ProductoModel : usa para CRUD
+CategoriaController ..> CategoriaModel : gestiona categorías
+CategoriaModel "1" -- "0..*" ProductoModel : relaciona en BD
+CategoriaModel --|> Conexion
+ProductoModel --|> Conexion
+@enduml

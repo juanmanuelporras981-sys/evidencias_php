@@ -1,0 +1,54 @@
+@startuml diagrama_componentes_crud
+title Arquitectura MVC Actual del Proyecto - CRUD Completo (Guía 14)
+
+package "Capa de Control (Controllers)" {
+    component "FrontController (index.php)" as FC
+    component "FormularioController" as FormC
+    component "AuthController" as AuthC
+    component "UsuarioController" as UserC
+}
+
+package "Capa de Modelo y Datos (Models)" {
+    component "UsuarioModel" as UserM
+    component "Conexion (PDO)" as Conn
+}
+
+package "Capa de Presentación (Views)" {
+    component "template.php" as Tpl
+    component "dashboard.php" as Dash
+    component "login.php" as Login
+    component "editar.php" as Edit
+    component "usuarios.php" as Users
+    component "registro.php" as Reg
+}
+
+package "Seguridad (Middleware)" {
+    component "SessionGuard" as Guard
+}
+
+database "MySQL Database" {
+    frame "Tabla: usuarios (activo = 1/0)" as DB
+}
+
+FC --> FormC
+FormC --> Tpl : carga plantilla
+FormC --> Dash : renderiza
+FormC --> Login : renderiza
+FormC --> Edit : precarga
+FormC --> Users : renderiza
+FormC --> Reg : renderiza
+
+Login ..> AuthC : autentica
+Edit ..> UserC : actualizar
+Users ..> UserC : listar / borrar
+Reg ..> UserC : registrar
+
+AuthC --> UserM
+UserC --> UserM
+UserM --> Conn
+Conn --> DB
+
+Dash ..> Guard : protege
+Edit ..> Guard : protege
+Users ..> Guard : protege
+@enduml

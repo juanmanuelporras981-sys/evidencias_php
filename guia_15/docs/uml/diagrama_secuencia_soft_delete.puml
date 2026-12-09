@@ -1,0 +1,20 @@
+@startuml diagrama_secuencia_soft_delete
+title Diagrama de Secuencia de Soft Delete - Actualizado (Guía 15)
+autonumber
+actor Usuario
+participant "usuarios.php" as V
+participant "RouterController" as R
+participant "UsuarioController" as C
+participant "UsuarioModel" as M
+database "MySQL" as DB
+
+Usuario -> V : Clic Eliminar
+V -> R : action=borrar&id=4
+R -> C : eliminarUsuario(4)
+C -> M : eliminarUsuario(4)
+M -> DB : UPDATE usuarios SET activo = 0 WHERE id = 4
+DB --> M : OK
+M --> C : true
+C --> R : true
+R --> V : Redirección usuarios
+@enduml

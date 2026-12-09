@@ -1,0 +1,26 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #f4f6f8; color: #1f2933; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+.container, .contenedor-principal { width: 100%; max-width: 980px; margin: 0 auto; }
+header { background: #00324d; color: #fff; padding: 1.25rem 1rem; }
+header h1 { font-size: 1.4rem; }
+.contenedor-principal { flex: 1; margin: 2rem auto; padding: 0 1rem; }
+.contenido-modulo { background: #fff; border: 1px solid #d9dee3; border-radius: 8px; padding: 2rem; }
+.contenido-modulo h2 { color: #00324d; margin-bottom: 0.5rem; }
+.contenido-modulo > p { color: #52606d; margin-bottom: 1.25rem; }
+.panel-registro { margin-bottom: 1.5rem; padding: 0.85rem 1rem; border: 1px solid #d9dee3; border-radius: 6px; background: #f9fafb; }
+.panel-registro summary { cursor: pointer; color: #2b7d00; }
+.form-producto { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.form-producto div { display: flex; flex-direction: column; gap: 0.25rem; }
+.form-producto label { font-weight: 600; font-size: 0.9rem; }
+.form-producto input { padding: 0.55rem; border: 1px solid #d9dee3; border-radius: 5px; font: inherit; }
+.btn-primary { align-self: end; padding: 0.6rem 1rem; background: #39a900; color: #fff; border: none; border-radius: 5px; font-weight: 600; cursor: pointer; }
+.btn-primary:hover { background: #2b7d00; }
+.tabla-contenedor { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { padding: 0.7rem; border-bottom: 1px solid #d9dee3; text-align: left; }
+.tabla th { background: #00324d; color: #fff; }
+.tabla-vacia { text-align: center; color: #52606d; padding: 1rem; }
+.alerta { margin: 1rem 0; padding: 0.75rem 1rem; border-radius: 6px; font-weight: 500; }
+.alerta-exito { background: #e9f7e1; border-left: 5px solid #39a900; color: #2b7d00; }
+.alerta-error { background: #fdecea; border-left: 5px solid #c62828; color: #c62828; }
+footer { background: #00324d; color: #fff; text-align: center; padding: 1rem; font-size: 0.9rem; }

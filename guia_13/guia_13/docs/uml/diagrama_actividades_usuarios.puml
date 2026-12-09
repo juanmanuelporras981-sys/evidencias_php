@@ -1,0 +1,20 @@
+@startuml diagrama_actividades_usuarios
+title Diagrama de Actividades MVC - Listado de Usuarios (Guía 13)
+start
+:Usuario accede a Usuarios;
+:FormularioController resuelve la navegación;
+:Enlaces.php localiza views/modules/usuarios.php;
+:usuarios.php solicita datos al UsuarioController;
+:UsuarioController invoca UsuarioModel;
+:UsuarioModel conecta mediante PDO;
+:Consulta tabla usuarios (SELECT ... ORDER BY id DESC);
+if (¿Registros encontrados?) then (Sí)
+  :Retorna colección de usuarios (fetchAll(PDO::FETCH_ASSOC));
+  :Renderiza tabla HTML con foreach y Views\e();
+else (No)
+  :Retorna array vacío [];
+  :Muestra mensaje "No se encontraron registros de usuarios en la base de datos.";
+endif
+:Enviar respuesta al navegador;
+stop
+@enduml

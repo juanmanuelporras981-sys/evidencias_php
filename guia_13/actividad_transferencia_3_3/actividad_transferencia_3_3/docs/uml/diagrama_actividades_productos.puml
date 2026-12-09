@@ -1,0 +1,22 @@
+@startuml diagrama_actividades_productos
+title Diagrama de Actividades UML - Consulta Multirregistro de Productos (Guía 13 - Sección 3.3)
+start
+:Usuario accede al módulo Listado de Productos;
+:FormularioController resuelve la navegación (?action=productos);
+:Enlaces.php valida lista blanca y carga views/modules/productos.php;
+:productos.php solicita colección a ProductoController::listarProductos();
+:ProductoController invoca ProductoModel::obtenerTodos();
+:ProductoModel conecta a MySQL mediante PDO;
+:Ejecuta sentencia preparada SELECT * FROM productos ORDER BY id DESC;
+if (¿Registros encontrados?) then (Sí)
+  :Retorna matriz asociativa con fetchAll(PDO::FETCH_ASSOC);
+  :Itera colección en Vista con foreach ($productos as $producto): ... endforeach;;
+  :Desinfecta cada salida HTML con Views\e() / htmlspecialchars();
+  :Renderiza tabla HTML de productos;
+else (No)
+  :Retorna arreglo vacío [];
+  :Muestra mensaje "No hay productos registrados en la base de datos.";
+endif
+:Envía respuesta HTML segura al navegador;
+stop
+@enduml
